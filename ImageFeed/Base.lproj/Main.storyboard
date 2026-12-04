@@ -93,11 +93,10 @@
                         </constraints>
                     </view>
                     <tabBarItem key="tabBarItem" title="" image="tab_feed_active" id="u5k-io-3wM"/>
-                    <navigationItem key="navigationItem" id="o3U-Ji-zJd"/>
                     <simulatedTabBarMetrics key="simulatedBottomBarMetrics"/>
                     <connections>
                         <outlet property="tableView" destination="fKM-zs-Otx" id="Ewj-39-wK8"/>
-                        <segue destination="oTA-US-nQd" kind="presentation" identifier="ShowSingleImage" id="vTY-co-TFB"/>
+                        <segue destination="oTA-US-nQd" kind="presentation" identifier="ShowSingleImage" id="mlJ-lE-2jO"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="dkx-z0-nzr" sceneMemberID="firstResponder"/>
@@ -218,9 +217,20 @@
                         <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="0" translatesAutoresizingMaskIntoConstraints="NO" id="eeB-em-lI6">
-                                <rect key="frame" x="0.0" y="48" width="414" height="814"/>
-                            </imageView>
+                            <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" insetsLayoutMarginsFromSafeArea="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Mn-ay-LCm">
+                                <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                                <subviews>
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="0" translatesAutoresizingMaskIntoConstraints="NO" id="eeB-em-lI6">
+                                        <rect key="frame" x="0.0" y="0.0" width="300" height="300"/>
+                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" heightSizable="YES" flexibleMaxY="YES"/>
+                                    </imageView>
+                                </subviews>
+                                <viewLayoutGuide key="contentLayoutGuide" id="nPY-jb-Rdz"/>
+                                <viewLayoutGuide key="frameLayoutGuide" id="re1-wy-wq4"/>
+                                <connections>
+                                    <outlet property="delegate" destination="oTA-US-nQd" id="vU5-hc-hA6"/>
+                                </connections>
+                            </scrollView>
                             <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="xg5-9U-89x">
                                 <rect key="frame" x="8" y="56" width="48" height="48"/>
                                 <constraints>
@@ -240,13 +250,13 @@
                         <color key="backgroundColor" name="YPBlack"/>
                         <constraints>
                             <constraint firstItem="xg5-9U-89x" firstAttribute="top" secondItem="jU1-gL-jft" secondAttribute="top" constant="8" id="1d7-fW-QfZ"/>
+                            <constraint firstAttribute="bottom" secondItem="5Mn-ay-LCm" secondAttribute="bottom" id="8ce-PG-E27"/>
                             <constraint firstItem="xg5-9U-89x" firstAttribute="leading" secondItem="jU1-gL-jft" secondAttribute="leading" constant="8" id="KbK-L3-d2c"/>
-                            <constraint firstItem="eeB-em-lI6" firstAttribute="top" secondItem="iCl-U3-7O3" secondAttribute="top" constant="48" id="S2Y-gx-Voc"/>
-                            <constraint firstAttribute="trailing" secondItem="eeB-em-lI6" secondAttribute="trailing" id="UhB-OY-XKc"/>
-                            <constraint firstAttribute="bottom" secondItem="eeB-em-lI6" secondAttribute="bottom" constant="34" id="gfA-Gi-qQT"/>
+                            <constraint firstItem="5Mn-ay-LCm" firstAttribute="trailing" secondItem="jU1-gL-jft" secondAttribute="trailing" id="es7-ZD-0CE"/>
                             <constraint firstItem="xg5-9U-89x" firstAttribute="top" secondItem="jU1-gL-jft" secondAttribute="top" constant="8" id="i7E-Aq-02I"/>
-                            <constraint firstItem="eeB-em-lI6" firstAttribute="leading" secondItem="iCl-U3-7O3" secondAttribute="leading" id="rCF-as-4LT"/>
+                            <constraint firstItem="5Mn-ay-LCm" firstAttribute="leading" secondItem="jU1-gL-jft" secondAttribute="leading" id="qRm-cq-AtJ"/>
                             <constraint firstItem="xg5-9U-89x" firstAttribute="leading" secondItem="jU1-gL-jft" secondAttribute="leading" constant="8" id="rkd-jp-kDn"/>
+                            <constraint firstItem="5Mn-ay-LCm" firstAttribute="top" secondItem="iCl-U3-7O3" secondAttribute="top" id="tYz-ae-tXe"/>
                             <constraint firstItem="xg5-9U-89x" firstAttribute="top" secondItem="jU1-gL-jft" secondAttribute="top" constant="8" id="uVZ-fI-Jc1"/>
                             <constraint firstItem="xg5-9U-89x" firstAttribute="leading" secondItem="jU1-gL-jft" secondAttribute="leading" constant="8" id="wpB-X8-wdA"/>
                         </constraints>
@@ -254,6 +264,7 @@
                     <navigationItem key="navigationItem" id="FM1-sn-P32"/>
                     <connections>
                         <outlet property="imageView" destination="eeB-em-lI6" id="AEJ-Cy-9kc"/>
+                        <outlet property="scrollView" destination="5Mn-ay-LCm" id="IDc-9e-gSX"/>
                     </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="ChE-LV-FEM" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
