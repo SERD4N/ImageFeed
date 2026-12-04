@@ -19,6 +19,15 @@ final class SingleImageViewController: UIViewController {
         dismiss(animated: true, completion: nil)
     }
     
+    @IBAction private func didTapShareButton(_ sender: UIButton) {
+        guard let image else { return }
+
+        let activityController = UIActivityViewController(activityItems: [image], applicationActivities: nil)
+        activityController.popoverPresentationController?.sourceView = sender
+        activityController.popoverPresentationController?.sourceRect = sender.bounds
+        present(activityController, animated: true)
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         scrollView.contentInsetAdjustmentBehavior = .never

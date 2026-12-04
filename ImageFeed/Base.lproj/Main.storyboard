@@ -5,6 +5,7 @@
         <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
         <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
     </dependencies>
     <scenes>
@@ -220,7 +221,7 @@
                             <scrollView clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="scaleToFill" ambiguous="YES" insetsLayoutMarginsFromSafeArea="NO" translatesAutoresizingMaskIntoConstraints="NO" id="5Mn-ay-LCm">
                                 <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
                                 <subviews>
-                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="0" translatesAutoresizingMaskIntoConstraints="NO" id="eeB-em-lI6">
+                                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" image="0" translatesAutoresizingMaskIntoConstraints="NO" id="eeB-em-lI6">
                                         <rect key="frame" x="0.0" y="0.0" width="300" height="300"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" heightSizable="YES" flexibleMaxY="YES"/>
                                     </imageView>
@@ -245,6 +246,24 @@
                                     <action selector="didTapBackButton" destination="oTA-US-nQd" eventType="touchUpInside" id="k1c-aX-lpb"/>
                                 </connections>
                             </button>
+                            <button opaque="NO" clipsSubviews="YES" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="hSZ-qs-Ir6" userLabel="Share Button">
+                                <rect key="frame" x="182" y="795" width="50" height="50"/>
+                                <color key="backgroundColor" systemColor="labelColor"/>
+                                <accessibility key="accessibilityConfiguration" label="Поделиться"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="50" id="shH-50-btn"/>
+                                    <constraint firstAttribute="width" constant="50" id="shW-50-btn"/>
+                                </constraints>
+                                <state key="normal" image="ShareButton"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <real key="value" value="25"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <action selector="didTapShareButton:" destination="oTA-US-nQd" eventType="touchUpInside" id="shA-tp-btn"/>
+                                </connections>
+                            </button>
                         </subviews>
                         <viewLayoutGuide key="safeArea" id="jU1-gL-jft"/>
                         <color key="backgroundColor" name="YPBlack"/>
@@ -256,6 +275,8 @@
                             <constraint firstItem="xg5-9U-89x" firstAttribute="top" secondItem="jU1-gL-jft" secondAttribute="top" constant="8" id="i7E-Aq-02I"/>
                             <constraint firstItem="5Mn-ay-LCm" firstAttribute="leading" secondItem="jU1-gL-jft" secondAttribute="leading" id="qRm-cq-AtJ"/>
                             <constraint firstItem="xg5-9U-89x" firstAttribute="leading" secondItem="jU1-gL-jft" secondAttribute="leading" constant="8" id="rkd-jp-kDn"/>
+                            <constraint firstItem="jU1-gL-jft" firstAttribute="bottom" secondItem="hSZ-qs-Ir6" secondAttribute="bottom" constant="17" id="shB-17-btn"/>
+                            <constraint firstItem="hSZ-qs-Ir6" firstAttribute="centerX" secondItem="jU1-gL-jft" secondAttribute="centerX" id="shX-cn-btn"/>
                             <constraint firstItem="5Mn-ay-LCm" firstAttribute="top" secondItem="iCl-U3-7O3" secondAttribute="top" id="tYz-ae-tXe"/>
                             <constraint firstItem="xg5-9U-89x" firstAttribute="top" secondItem="jU1-gL-jft" secondAttribute="top" constant="8" id="uVZ-fI-Jc1"/>
                             <constraint firstItem="xg5-9U-89x" firstAttribute="leading" secondItem="jU1-gL-jft" secondAttribute="leading" constant="8" id="wpB-X8-wdA"/>
@@ -278,6 +299,7 @@
         <image name="Backward" width="9" height="16"/>
         <image name="Heart" width="44" height="44"/>
         <image name="LogoutButton" width="44" height="44"/>
+        <image name="ShareButton" width="30" height="30"/>
         <image name="tab_feed_active" width="30" height="30"/>
         <image name="tab_profile_active" width="30" height="30"/>
         <namedColor name="YPBlack">
@@ -289,5 +311,8 @@
         <namedColor name="YPWhite">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <systemColor name="labelColor">
+            <color white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>
