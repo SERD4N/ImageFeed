@@ -3,15 +3,15 @@ import UIKit
 final class SingleImageViewController: UIViewController {
     var image: UIImage? {
         didSet {
-            guard isViewLoaded, let image else { return }
-
+            guard isViewLoaded else { return }
             imageView.image = image
-            imageView.frame.size = image.size
-            rescaleAndCenterImageInScrollView(image: image)
+            lastViewportSize = .zero
+            view.setNeedsLayout()
         }
     }
 
-    
+    private var lastViewportSize: CGSize = .zero
+
     @IBOutlet var imageView: UIImageView!
     @IBOutlet weak var scrollView: UIScrollView!
     
@@ -31,42 +31,33 @@ final class SingleImageViewController: UIViewController {
     override func viewDidLoad() {
         super.viewDidLoad()
         scrollView.contentInsetAdjustmentBehavior = .never
-        scrollView.minimumZoomScale = 0.1
-        scrollView.maximumZoomScale = 1.25
-
-        guard let image else { return }
         imageView.image = image
-        imageView.frame.size = image.size
-        rescaleAndCenterImageInScrollView(image: image)
     }
 
-    private func rescaleAndCenterImageInScrollView(image: UIImage) {
-        let minZoomScale = scrollView.minimumZoomScale
-        let maxZoomScale = scrollView.maximumZoomScale
-        view.layoutIfNeeded()
-        let visibleRectSize = scrollView.bounds.size
-        let imageSize = image.size
-        let hScale = visibleRectSize.width / imageSize.width
-        let vScale = visibleRectSize.height / imageSize.height
-        let scale = min(maxZoomScale, max(minZoomScale, min(hScale, vScale)))
-        scrollView.setZoomScale(scale, animated: false)
-        scrollView.layoutIfNeeded()
-        updateImageInsets(in: scrollView)
-        let newContentSize = imageView.frame.size
-        let x = (newContentSize.width - visibleRectSize.width) / 2
-        let y = (newContentSize.height - visibleRectSize.height) / 2
-        scrollView.setContentOffset(CGPoint(x: x, y: y), animated: false)
-    }
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
 
-    private func updateImageInsets(in scrollView: UIScrollView) {
-        let horizontal = max(0, (scrollView.bounds.width - imageView.frame.width) / 2)
-        let vertical = max(0, (scrollView.bounds.height - imageView.frame.height) / 2)
+        let viewportSize = scrollView.bounds.size
+        guard viewportSize != lastViewportSize,
+              viewportSize.width > 0, viewportSize.height > 0,
+              let image, image.size.width > 0, image.size.height > 0 else { return }
 
-        scrollView.contentInset = UIEdgeInsets(
-            top: vertical,
-            left: horizontal,
-            bottom: vertical,
-            right: horizontal
+        lastViewportSize = viewportSize
+        let fillScale = max(viewportSize.width / image.size.width, viewportSize.height / image.size.height)
+
+        scrollView.minimumZoomScale = min(1, fillScale)
+        scrollView.maximumZoomScale = max(1.25, fillScale * 2)
+        scrollView.setZoomScale(1, animated: false)
+        imageView.frame = CGRect(origin: .zero, size: image.size)
+        scrollView.contentSize = image.size
+
+        scrollView.setZoomScale(fillScale, animated: false)
+        scrollView.minimumZoomScale = fillScale
+
+        let contentSize = scrollView.contentSize
+        scrollView.contentOffset = CGPoint(
+            x: max(0, (contentSize.width - viewportSize.width) / 2),
+            y: max(0, (contentSize.height - viewportSize.height) / 2)
         )
     }
 }
@@ -74,9 +65,5 @@ final class SingleImageViewController: UIViewController {
 extension SingleImageViewController: UIScrollViewDelegate {
     func viewForZooming(in scrollView: UIScrollView) -> UIView? {
         imageView
-    }
-
-    func scrollViewDidZoom(_ scrollView: UIScrollView) {
-        updateImageInsets(in: scrollView)
     }
 }
