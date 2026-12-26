@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25408" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="re1-M7-IBz">
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="25509" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="oED-am-2cY">
     <device id="retina6_1" orientation="portrait" appearance="light"/>
     <dependencies>
-        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25407"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="25507"/>
         <capability name="Named colors" minToolsVersion="9.0"/>
         <capability name="Safe area layout guides" minToolsVersion="9.0"/>
         <capability name="System colors in document resources" minToolsVersion="11.0"/>
@@ -225,12 +225,120 @@
             </objects>
             <point key="canvasLocation" x="513" y="-842"/>
         </scene>
+        <!--Auth View Controller-->
+        <scene sceneID="EFB-yt-BcV">
+            <objects>
+                <viewController id="oED-am-2cY" userLabel="Auth View Controller" customClass="AuthViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="qrh-sN-COF">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="auth_screen_logo" translatesAutoresizingMaskIntoConstraints="NO" id="8kZ-ec-ztt">
+                                <rect key="frame" x="177" y="418" width="60" height="60"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="60" id="TGf-iq-Czd"/>
+                                    <constraint firstAttribute="width" constant="60" id="sW8-YP-iev"/>
+                                </constraints>
+                            </imageView>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="def-MI-JkN">
+                                <rect key="frame" x="16" y="724" width="382" height="48"/>
+                                <color key="backgroundColor" name="YPWhite"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="48" id="Edm-H5-3bS"/>
+                                </constraints>
+                                <color key="tintColor" name="YPBlack"/>
+                                <state key="normal" title="Button"/>
+                                <buttonConfiguration key="configuration" style="plain" title="Войти"/>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.cornerRadius">
+                                        <integer key="value" value="16"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="layer.masksToBounds">
+                                        <integer key="value" value="16"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                                <connections>
+                                    <segue destination="c5u-bi-ZXg" kind="presentation" modalPresentationStyle="fullScreen" identifier="ShowWebView" id="MoY-or-ayD"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="oc9-Pj-xbn"/>
+                        <color key="backgroundColor" name="YPBlack"/>
+                        <constraints>
+                            <constraint firstItem="8kZ-ec-ztt" firstAttribute="centerY" secondItem="qrh-sN-COF" secondAttribute="centerY" id="9Gk-JA-ouT"/>
+                            <constraint firstItem="8kZ-ec-ztt" firstAttribute="centerX" secondItem="qrh-sN-COF" secondAttribute="centerX" id="JMb-fi-vo4"/>
+                            <constraint firstItem="oc9-Pj-xbn" firstAttribute="bottom" secondItem="def-MI-JkN" secondAttribute="bottom" constant="90" id="K77-1s-Tbz"/>
+                            <constraint firstItem="def-MI-JkN" firstAttribute="leading" secondItem="oc9-Pj-xbn" secondAttribute="leading" constant="16" id="eVj-6f-slJ"/>
+                            <constraint firstItem="def-MI-JkN" firstAttribute="centerX" secondItem="qrh-sN-COF" secondAttribute="centerX" id="vh4-q3-mbe"/>
+                            <constraint firstItem="oc9-Pj-xbn" firstAttribute="trailing" secondItem="def-MI-JkN" secondAttribute="trailing" constant="16" id="zTr-W4-e2Z"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="TCO-In-d2l"/>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="lsL-YH-coD" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-625" y="571"/>
+        </scene>
+        <!--Navigation Controller-->
+        <scene sceneID="Xj6-3s-j7O">
+            <objects>
+                <navigationController automaticallyAdjustsScrollViewInsets="NO" id="c5u-bi-ZXg" sceneMemberID="viewController">
+                    <toolbarItems/>
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="PfW-xY-SD9">
+                        <rect key="frame" x="0.0" y="48" width="414" height="54"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <nil name="viewControllers"/>
+                    <connections>
+                        <segue destination="w6b-iO-x10" kind="relationship" relationship="rootViewController" id="JUz-Gr-5BX"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="d31-J2-9XH" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="-1535" y="571"/>
+        </scene>
+        <!--Web View View Controller-->
+        <scene sceneID="SCw-x4-abg">
+            <objects>
+                <viewController id="w6b-iO-x10" userLabel="Web View View Controller" customClass="WebViewViewController" customModule="ImageFeed" customModuleProvider="target" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="XoO-QF-ZxN">
+                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <wkWebView contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="Sgo-ja-RNd">
+                                <rect key="frame" x="0.0" y="102" width="414" height="760"/>
+                                <color key="backgroundColor" name="YPWhite"/>
+                                <wkWebViewConfiguration key="configuration">
+                                    <audiovisualMediaTypes key="mediaTypesRequiringUserActionForPlayback" none="YES"/>
+                                    <wkPreferences key="preferences"/>
+                                </wkWebViewConfiguration>
+                            </wkWebView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="efm-Mp-WO4"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstItem="Sgo-ja-RNd" firstAttribute="top" secondItem="efm-Mp-WO4" secondAttribute="top" id="WrI-ix-UJH"/>
+                            <constraint firstItem="Sgo-ja-RNd" firstAttribute="leading" secondItem="XoO-QF-ZxN" secondAttribute="leading" id="bMb-5B-YLo"/>
+                            <constraint firstItem="Sgo-ja-RNd" firstAttribute="bottom" secondItem="XoO-QF-ZxN" secondAttribute="bottom" constant="-34" id="cpQ-6g-fYu"/>
+                            <constraint firstItem="Sgo-ja-RNd" firstAttribute="trailing" secondItem="XoO-QF-ZxN" secondAttribute="trailing" id="uhl-Sg-bV8"/>
+                        </constraints>
+                    </view>
+                    <navigationItem key="navigationItem" id="Lm5-OI-5hF"/>
+                    <connections>
+                        <outlet property="webView" destination="Sgo-ja-RNd" id="FiF-A8-KBw"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="JPA-Kg-dtb" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="286" y="571"/>
+        </scene>
     </scenes>
     <resources>
         <image name="0" width="1600" height="1059"/>
         <image name="Backward" width="9" height="16"/>
         <image name="Heart" width="44" height="44"/>
         <image name="ShareButton" width="30" height="30"/>
+        <image name="auth_screen_logo" width="60" height="60"/>
         <image name="tab_feed_active" width="30" height="30"/>
         <image name="tab_profile_active" width="30" height="30"/>
         <namedColor name="YPBlack">
@@ -239,5 +347,8 @@
         <namedColor name="YPWhite">
             <color red="1" green="1" blue="1" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
         </namedColor>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
     </resources>
 </document>
